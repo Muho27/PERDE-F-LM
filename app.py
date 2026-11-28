@@ -1,4 +1,4 @@
-
+import os
 from pathlib import Path
 from flask import Flask, jsonify, send_file, abort, render_template
 
@@ -84,11 +84,11 @@ def play_video(filename):
 
 if __name__ == "__main__":
     VIDEO_DIR.mkdir(parents=True, exist_ok=True)
-
-    print("PERDE çalışıyor: http://127.0.0.1:5000")
-
+    port = int(os.environ.get("PORT", 5000))
+    print(f"PERDE çalışıyor: port {port}")
+    
     app.run(
-        host="127.0.0.1",
-        port=5000,
+        host="0.0.0.0",
+        port=port,
         debug=False
     )
